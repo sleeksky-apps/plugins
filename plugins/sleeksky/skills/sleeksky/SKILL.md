@@ -72,7 +72,9 @@ npx @sleeksky/cli publish --notes "First change|Second change"
 - It publishes `"version"` from `sleeksky.json` (`YYYY.M.N` or `MAJOR.MINOR.PATCH`): raise it before each release,
   higher than the last one (the console's Releases tab, or ask). There's no `--version` flag.
 - Flags: `--data-note "Adds 2 tables"` (describes migrations), `--security` (forced on manual updaters after 14
-  days), `--allow-destructive "<why>"` only when the user confirms a non-additive migration is safe.
+  days), `--allow-destructive "<why>"` only when the user confirms a non-additive migration is safe,
+  `--content` only when the user wants `sleeksky.json`'s product names, descriptions, features, links and icon to
+  replace the platform's edits to their listing (without it, those edits stay).
 - From a developer, the first release and any release whose `sleeksky.json` changes (anything but `release`) is
   **held for review**; from an admin of the app it's approved as it's published. Code-only releases roll out to customers by their update channel. A failing `/_health` rolls back.
 - Supplied secrets (manifest `secrets` of kind `supplied`), one value for every app:
