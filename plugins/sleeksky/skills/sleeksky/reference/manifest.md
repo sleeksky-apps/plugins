@@ -53,7 +53,7 @@ Binding names are `CAPITALS_AND_UNDERSCORES`, unique across the manifest. Reserv
 
 | Product field | Meaning |
 |---|---|
-| `id`, `name` (≤40), `description` (≤400) | |
+| `id`, `name` (≤40), `tagline` (≤60, one line under the name), `description` (≤400) | |
 | `icon` | `www`, `world`, `bag`, `store`, `rocket`, `sparkles`. |
 | `color` | A hex brand colour, `"#rrggbb"` (e.g. `"#7c3aed"`), or `ember`, `cobalt`, `lagoon`, `grape`, `teal`, `gray`. |
 | `replaces` | ≤8 names, shown as "Alternative to". |
