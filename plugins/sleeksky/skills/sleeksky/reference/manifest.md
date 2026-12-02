@@ -43,7 +43,7 @@ set up or deploy apps. Live reference: `<console>/docs/manifest`.
 | `schedules` | List of `{ "every", "path" }`: `every` in `m`/`h`/`d`, a multiple of 15m; `path` under `/_sky/`. |
 | `clone` | Present (`{}`) lets owners clone an app: `skip_tables`, `copy_secrets`, `r2`. |
 | `install` | Who can add an app: `"public"`, `"developers"`, or `{ "domains": [...], "emails": [...] }`. |
-| `products` | How it's sold; see below. Sets the first listing: the platform can then edit its content, and a release keeps those edits unless published with `--content`. |
+| `products` | How it's sold; see below. Sets the first listing: the platform can then edit its content and prices, and a release keeps those edits unless published with `--content`. |
 | `release` | Build details for the CLI, not reviewed: `build` (shell command), `config` (Wrangler config), `assets_dir`. |
 
 Binding names are `CAPITALS_AND_UNDERSCORES`, unique across the manifest. Reserved: `APP_ID`, `CONSOLE_URL`,
