@@ -28,6 +28,7 @@ set up or deploy apps. Live reference: `<console>/docs/manifest`.
 | `icon` | Path of the app's icon (PNG/JPEG/WebP/GIF/ICO/SVG, ≤200 KB). |
 | `platform_signin` | `true`: people sign in with their platform account. |
 | `signin_path` | With `platform_signin`: the path that starts sign-in (the console's **Your apps** opens it). |
+| `users_endpoint` | `true`: the app serves `POST /_sky/users` (`withSky(app, { users: { upsert } })`, `@sleeksky/sky` 0.10+). The platform tells it about the account owner who set it up (platform role `owner`) after setup, signed with `x-sky-signature` (HMAC-SHA256 with `SKY_CALL_KEY`). Reviewed. |
 | `resources.d1` | `{ "binding": "DB" }`. Required. |
 | `resources.r2` / `kv` / `analytics_engine` | Lists of `{ "binding" }`, one per app. KV is a cache (not cloned). |
 | `resources.durable_objects` | List of `{ "binding", "class" }` (a class your Worker exports). |

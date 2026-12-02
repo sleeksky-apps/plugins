@@ -55,6 +55,7 @@ Optional `prompt=login` (always show the form) and `login_hint` (prefill email) 
 | Endpoint | What |
 |---|---|
 | `GET /_health` | `200 {"ok":true}` once the database answers. Checked after every deploy; failure rolls back. |
+| `POST /_sky/users` | With `users_endpoint: true`: `{ op: "upsert", user: { email, name, platform_user_id, role }, reason }`, role the platform role. `withSky`'s `users.upsert` handler serves it and checks `x-sky-signature`. Idempotent; never relied on for sign-in. |
 | each `schedules[].path` | `POST` on schedule, aligned to the clock. Idempotent. Only the platform can reach `/_sky/*`, so no token check. |
 
 For work more often than every 15 minutes, use a Durable Object alarm and re-arm it from a schedule.

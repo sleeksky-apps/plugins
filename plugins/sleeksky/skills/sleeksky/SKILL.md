@@ -35,6 +35,10 @@ detection. Change `id`, `name` and `products` in `sleeksky.json` first: `id` is 
 4. Serve `GET /_health` (200 once the database answers) and each schedule path (`POST`, idempotent).
 5. Move the schema into additive `migrations/*.sql`.
 6. Replace self-hosted bootstrap (setup keys, "first user is admin") with platform sign-in when `APP_ID` is set.
+7. Optional: so the owner is one of the app's users before their first visit (agents acting for them need this), set
+   `"users_endpoint": true` and give `withSky` a `users: { async upsert(env, { email, name, platform_user_id, role, reason }) }`
+   handler that reuses the sign-in upsert and maps the platform role (`owner`/`staff`/`member`) to the app's own.
+   Idempotent; keep join-on-sign-in, since the push can fail. withSky checks the signature.
 
 ## Rules that the review and the platform enforce
 
