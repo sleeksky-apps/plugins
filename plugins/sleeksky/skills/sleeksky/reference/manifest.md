@@ -30,7 +30,7 @@ set up or deploy apps. Live reference: `<console>/docs/manifest`.
 | `signin_path` | With `platform_signin`: the path that starts sign-in (the console's **Your apps** opens it). |
 | `users_endpoint` | `true`: the app serves `POST /_sky/users` (`withSky(app, { users: { upsert } })`, `@sleeksky/sky` 0.10+). The platform tells it about the account owner who set it up (platform role `owner`) after setup, signed with `x-sky-signature` (HMAC-SHA256 with `SKY_CALL_KEY`). Reviewed. |
 | `resources.d1` | `{ "binding": "DB" }`. Required. |
-| `resources.r2` / `kv` / `analytics_engine` | Lists of `{ "binding" }`, one per app. KV is a cache (not cloned). |
+| `resources.r2` / `analytics_engine` | Lists of `{ "binding" }`, one per app. (`resources.kv` isn't offered: a manifest with it is refused; use D1.) |
 | `resources.durable_objects` | List of `{ "binding", "class" }` (a class your Worker exports). |
 | `assets` | `{ "binding": "ASSETS", "not_found_handling": "single-page-application" \| "404-page" \| "none", "run_worker_first": [...] \| true }`; set `release.assets_dir`. |
 | `platform_bindings` | List of `{ "type", "binding" }`, type `images`, `browser`, `send_email` or `ai`. |
