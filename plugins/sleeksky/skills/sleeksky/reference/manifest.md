@@ -60,7 +60,7 @@ Binding names are `CAPITALS_AND_UNDERSCORES`, unique across the manifest. Reserv
 | `replaces` | ≤8 names, shown as "Alternative to". |
 | `features` | ≤3 lines of ≤60 chars. |
 | `links` | `website`, `demo`, `terms`, `privacy` (https). |
-| `variants` | ≥1: `{ id (SKU, unique platform-wide, permanent), name, price (USD/month), params, description, icon, features }`. |
+| `variants` | ≥1: `{ id (SKU, unique platform-wide, permanent), name, price (USD/month, Starter accounts), businessPrice (USD/month, Business accounts; default 50), trialDays (default 7), params, description, icon, features }`. |
 
 ## The Wrangler config
 
