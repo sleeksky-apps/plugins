@@ -73,10 +73,14 @@ npx @sleeksky/cli publish --notes "First change|Second change"
 - The first publish signs the user in: it prints a link and a code and opens their browser, where they sign in and
   approve; it waits until they do. Tell the user to approve it themselves. The sign-in lasts 30 days in
   `~/.sleeksky/credentials.json`: never read, print or copy that file. Don't run publish without the user asking.
-- It publishes `"version"` from `sleeksky.json` (`YYYY.M.N` or `MAJOR.MINOR.PATCH`): raise it before each release,
-  higher than the last one (the console's Releases tab, or ask). There's no `--version` flag.
+- It publishes `"version"` from `sleeksky.json` (`MAJOR.MINOR.PATCH`) to the **dev** channel: raise it before each
+  release, higher than the last one (the console's Releases tab, or ask). Raise **PATCH** for code only, **MINOR**
+  when the release adds migrations that only add, **MAJOR** when a migration drops, renames or rewrites data (needs
+  `--data-note`); the platform refuses a bump that doesn't match. There's no `--version` flag.
+- `npx @sleeksky/cli promote <version> --to stg`, then `--to ga` (the app's admins), moves a release forward. Only when
+  the user asks: GA reaches every customer. Promotions never go back, and an app never moves to a lower version.
 - Flags: `--data-note "Adds 2 tables"` (describes migrations), `--security` (forced on manual updaters after 14
-  days), `--allow-destructive "<why>"` only when the user confirms a non-additive migration is safe,
+  days),
   `--content` only when the user wants `sleeksky.json`'s product names, descriptions, features, links, icon and prices to
   replace the platform's edits to their listing (without it, those edits stay).
 - From a developer, the first release and any release whose `sleeksky.json` changes (anything but `release`) is
