@@ -11,7 +11,7 @@ own D1 database, buckets and address (`<name>.sleeksky.app`). You, the developer
 
 Read [reference/manifest.md](reference/manifest.md) before writing a manifest and
 [reference/runtime.md](reference/runtime.md) before writing platform code, and
-[reference/releases.md](reference/releases.md) before raising a version, publishing or promoting. The live docs, which win if they differ,
+[reference/releases.md](reference/releases.md) before raising a version, publishing or promoting. Test every change in the running app first: [reference/testing.md](reference/testing.md). The live docs, which win if they differ,
 are at `<console>/docs` (default console `https://apps.sleeksky.com`; `SLEEKSKY_CONSOLE` overrides it).
 
 ## Start a new app
@@ -57,7 +57,8 @@ detection. Change `id`, `name` and `products` in `sleeksky.json` first: `id` is 
 
 ## Check before publishing
 
-1. `npm run dev` works with no platform (`APP_ID` unset, `SKY` the stand-in), sign-in included.
+1. `npm run dev` works with no platform (`APP_ID` unset, `SKY` the stand-in), sign-in included, and you've driven
+   the change in a browser and the local console ([reference/testing.md](reference/testing.md)).
 2. The manifest is valid: the generator at `<console>/docs/manifest-generator` checks it with the platform's rules,
    and `npx @sleeksky/cli publish` refuses an invalid one before anything goes live.
 3. Every migration is additive; the previous release still works on the new schema.
