@@ -33,7 +33,7 @@ set up or deploy apps. Live reference: `<console>/docs/manifest`.
 | `resources.r2` / `analytics_engine` | Lists of `{ "binding" }`, one per app. (`resources.kv` isn't offered: a manifest with it is refused; use D1.) |
 | `resources.durable_objects` | List of `{ "binding", "class" }` (a class your Worker exports). |
 | `assets` | `{ "binding": "ASSETS", "not_found_handling": "single-page-application" \| "404-page" \| "none", "run_worker_first": [...] \| true }`; set `release.assets_dir`. |
-| `platform_bindings` | List of `{ "type", "binding" }`, type `images`, `browser`, `send_email` or `ai`. |
+| `platform_bindings` | List of `{ "type", "binding" }`, type `images`, `browser`, `send_email`, `ai` or `uncage` (downloads a website as a static-site zip for migrating it: RPC `start({url, verified?, options?})`, `get(id)`, `list()`, `cancel(id)`, `zip(id)`, scoped to the app's account; `robots: false`, `stealth` and up to 200 pages need `verified`). |
 | `secrets` | List of `{ "name", "kind" }`: `random` (per app, kept), `vapid` (Web Push pair: `<NAME>_PUBLIC_KEY`, `<NAME>_PRIVATE_KEY`), `supplied` (one value you set for every app; add `"override": true` to let account owners use their own). |
 | `vars` | Plain strings, the same for every app. |
 | `params` | Per-variant values: `{ "NAME": { "type": "int" \| "text" \| "select", "options": [...], "default": ... } }`. |
