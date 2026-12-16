@@ -45,7 +45,7 @@ set up or deploy apps. Live reference: `<console>/docs/manifest`.
 | `clone` | Present (`{}`) lets owners clone an app: `skip_tables`, `copy_secrets`, `r2`. |
 | `install` | Who can add an app: `"public"`, `"developers"`, or `{ "domains": [...], "emails": [...] }`. |
 | `products` | How it's sold; see below. Sets the first listing: the platform can then edit its content and prices, and a release keeps those edits unless published with `--content`. |
-| `release` | Build details for the CLI, not reviewed: `build` (shell command), `config` (Wrangler config), `assets_dir`. |
+| `release` | Build details for the CLI, not reviewed: `build` (shell command), `config` (Wrangler config), `assets_dir`. Install with `npm ci` in `build`, never `npm install`: `npm install` can rewrite a lockfile (on Linux in CI, for example), and the release's commit is then recorded as `-dirty`. |
 
 Binding names are `CAPITALS_AND_UNDERSCORES`, unique across the manifest. Reserved: `APP_ID`, `CONSOLE_URL`,
 `PLATFORM_DOMAIN`, `APP_SUBDOMAIN`, `APP_PRODUCT`, `SKY`, `GATEWAY`. Removed and refused: `alarm`, `clone.hook`.
