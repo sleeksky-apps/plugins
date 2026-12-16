@@ -58,5 +58,9 @@ release; write them when promoting to GA.
 
 The workflow publishes with the `SLEEKSKY_KEY` organization secret on `sleeksky-apps` (the controller's
 `ADMIN_TOKEN`); a repo outside the organization needs it as a repo secret. A failed run publishes nothing: fix it,
-then move the tag (`git tag -f v1.2.3 && git push -f origin v1.2.3`) or cut the next version. Without the workflow,
-or before an app's repo has it, publish by hand: `npx @sleeksky/cli publish [--notes …] [--data-note …]`.
+then cut the next version (or move the tag: `git tag -f v1.2.3 && git push -f origin v1.2.3`).
+
+**Always release from a tag; never publish by hand from a working copy.** The CLI (0.6.4+) and the platform refuse a
+release built from uncommitted changes, so every release is a commit on `main`. Only an app repo without the workflow
+yet may run `npx @sleeksky/cli publish` by hand, from a clean checkout of the tagged commit; add the workflow instead
+(copy `.github/workflows/publish.yml` from an existing app).

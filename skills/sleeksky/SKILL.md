@@ -66,9 +66,14 @@ detection. Change `id`, `name` and `products` in `sleeksky.json` first: `id` is 
 
 ## Publish
 
+Release from a tag: commit to `main`, `git tag v<version> && git push origin main v<version>`, and the repo's
+`.github/workflows/publish.yml` publishes it ([reference/releases.md](reference/releases.md)). That workflow runs:
+
 ```bash
 npx @sleeksky/cli publish --notes "First change|Second change"
 ```
+
+The CLI and the platform refuse a release built from uncommitted changes.
 
 - `sleeksky.json`'s `id` is the app's id on SleekSky: the platform creates the app with it and adds the user as one
   of its people (admin or developer). Never change `id`. A publish for an app the platform hasn't created is refused.
