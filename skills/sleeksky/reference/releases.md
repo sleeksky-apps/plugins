@@ -53,6 +53,11 @@ release; write them when promoting to GA.
 3. Tag the commit `v<version>` and push the tag: `git tag v1.2.3 && git push origin main v1.2.3`. The app's GitHub
    Action (`.github/workflows/publish.yml`) checks the tag matches `sleeksky.json` and is on `main`, runs typecheck
    and tests, then publishes to dev. Watch it with `gh run watch`. No branches or pull requests are involved.
+   Or, in repos that have `.github/workflows/release-dev.yml`, let the workflow do steps 1–3 from what's on `main`:
+   keep the next release's notes under `## Unreleased` at the top of `CHANGELOG.md`, then run it (Actions › Release
+   to dev, or "Release to dev" on admin.sleeksky.com). It raises PATCH (refusing when there are new migrations: run it
+   with `minor` if they only add; MAJOR stays by hand), dates the notes, tests, commits `Release <version>`, tags and
+   starts the publish. Issues fixed on `main` whose commits are in the release are marked fixed in that version.
 4. Test it on a dev-channel account.
 5. Promote to stg, then ga, only when the user asks.
 
