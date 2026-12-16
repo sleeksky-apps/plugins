@@ -27,7 +27,9 @@ Promote only when the user asks, GA above all: GA reaches every customer.
 ## Versions say what a release does to data
 
 The version is `"version"` in `sleeksky.json` (`MAJOR.MINOR.PATCH`), never `package.json`. Raise it before every
-publish, higher than the last release; there is no `--version` flag.
+publish, higher than the last release; there is no `--version` flag. Publish from the app's git checkout with its
+changes committed: the CLI records the `origin` repo and commit, and the platform's logs show them, with the version, on
+every line from each installed app (a commit with uncommitted changes shows as `-dirty`).
 
 | Raise | When the release's new migrations… |
 |---|---|
