@@ -10,7 +10,8 @@ own D1 database, buckets and address (`<name>.sleeksky.app`). You, the developer
 `sleeksky.json`, the manifest the platform reviews. The platform provisions, updates, bills and signs people in.
 
 Read [reference/manifest.md](reference/manifest.md) before writing a manifest and
-[reference/runtime.md](reference/runtime.md) before writing platform code. The live docs, which win if they differ,
+[reference/runtime.md](reference/runtime.md) before writing platform code, and
+[reference/releases.md](reference/releases.md) before raising a version, publishing or promoting. The live docs, which win if they differ,
 are at `<console>/docs` (default console `https://apps.sleeksky.com`; `SLEEKSKY_CONSOLE` overrides it).
 
 ## Start a new app
@@ -42,8 +43,8 @@ detection. Change `id`, `name` and `products` in `sleeksky.json` first: `id` is 
 
 ## Rules that the review and the platform enforce
 
-- Migrations **only add**: new tables, nullable or defaulted columns, indexes. No `DROP`, `RENAME`, `DELETE`,
-  `REPLACE` or `PRAGMA`. Old code runs on the new schema during updates and after rollbacks.
+- Migrations **add**: new tables, nullable or defaulted columns, indexes. Anything that drops, renames or rewrites
+  data needs a MAJOR version and `--data-note` (reference/releases.md). Old code runs on the new schema during updates.
 - Talk to the platform only through `env.SKY.fetch("https://sky/...")`. No tokens or keys exist or are needed.
 - Call `GET https://sky/api/app/init` and cache it for its `ttl`. Store `app.id`; if it changes, the data was
   copied from another app: clear the original's sessions, owners and outgoing jobs, then store the new id.
@@ -73,12 +74,9 @@ npx @sleeksky/cli publish --notes "First change|Second change"
 - The first publish signs the user in: it prints a link and a code and opens their browser, where they sign in and
   approve; it waits until they do. Tell the user to approve it themselves. The sign-in lasts 30 days in
   `~/.sleeksky/credentials.json`: never read, print or copy that file. Don't run publish without the user asking.
-- It publishes `"version"` from `sleeksky.json` (`MAJOR.MINOR.PATCH`) to the **dev** channel: raise it before each
-  release, higher than the last one (the console's Releases tab, or ask). Raise **PATCH** for code only, **MINOR**
-  when the release adds migrations that only add, **MAJOR** when a migration drops, renames or rewrites data (needs
-  `--data-note`); the platform refuses a bump that doesn't match. There's no `--version` flag.
-- `npx @sleeksky/cli promote <version> --to stg`, then `--to ga` (the app's admins), moves a release forward. Only when
-  the user asks: GA reaches every customer. Promotions never go back, and an app never moves to a lower version.
+- It publishes `"version"` from `sleeksky.json` to the **dev** channel; `promote` moves it to stg, then ga. Follow
+  [reference/releases.md](reference/releases.md) for the channels, the four rules and which part of the version to
+  raise. Promote only when the user asks.
 - Flags: `--data-note "Adds 2 tables"` (describes migrations), `--security` (forced on manual updaters after 14
   days),
   `--content` only when the user wants `sleeksky.json`'s product names, descriptions, features, links, icon and prices to

@@ -1,7 +1,3 @@
 # plugins
 
-The Claude Code plugin marketplace (the `sleeksky` skill). See `../AGENTS.md` for the workspace. The skill teaches developers the release rules in `../AGENTS.md` (## Releases): keep `plugins/sleeksky/skills/sleeksky/SKILL.md` in step with them.
-
-## Claude's memory
-
-Claude Code keeps this repo's memory in `.claude/memory/` (set by `autoMemoryDirectory` in `.claude/settings.local.json`). Both are ignored by git, so memory stays on this machine. Rules everyone should follow belong in this file, not in memory.
+The Claude Code plugin marketplace (the `sleeksky` skill). See `../AGENTS.md` for the workspace. The `sleeksky` skill (`plugins/sleeksky/skills/sleeksky/`) is the single source for how apps are built and released on the platform, for outside developers and for the apps in `../apps/`, whose `AGENTS.md` files link to it instead of copying it. The release rules are in `reference/releases.md`; keep them in step with `sky-controller/src/release-channels.ts`.
