@@ -11,6 +11,6 @@ the `sleeksky` CLI.
 
 | Plugin | What it does |
 |---|---|
-| [`sleeksky`](plugins/sleeksky) | Start apps from the template, write and check manifests, add sign-in, schedules, secrets and migrations, publish releases. |
+| [`sleeksky`](skills/sleeksky/SKILL.md) | Start apps from the template, write and check manifests, add sign-in, schedules, secrets and migrations, publish releases. |
 
 Docs: https://apps.sleeksky.com/docs

@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "sleeksky",
-      "source": "./plugins/sleeksky",
+      "source": "./",
       "description": "Start, build, check and publish SleekSky apps: the manifest, runtime rules, platform sign-in and the sleeksky CLI.",
       "category": "development"
     }
