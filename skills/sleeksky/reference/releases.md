@@ -45,8 +45,16 @@ release; write them when promoting to GA.
 
 ## Shipping a change
 
-1. Raise `version` in `sleeksky.json` by the table above (and update the app's CHANGELOG if it keeps one).
-2. Commit and push the app's repo.
-3. `npx @sleeksky/cli publish [--notes …] [--data-note …]` → dev.
+1. Raise `version` in `sleeksky.json` by the table above, and add a matching top section to the app's `CHANGELOG.md`
+   (its notes become the release notes; the app's tests check the two agree).
+2. Commit to `main` and push.
+3. Tag the commit `v<version>` and push the tag: `git tag v1.2.3 && git push origin main v1.2.3`. The app's GitHub
+   Action (`.github/workflows/publish.yml`) checks the tag matches `sleeksky.json` and is on `main`, runs typecheck
+   and tests, then publishes to dev. Watch it with `gh run watch`. No branches or pull requests are involved.
 4. Test it on a dev-channel account.
 5. Promote to stg, then ga, only when the user asks.
+
+The workflow publishes with the `SLEEKSKY_KEY` organization secret on `sleeksky-apps` (the controller's
+`ADMIN_TOKEN`); a repo outside the organization needs it as a repo secret. A failed run publishes nothing: fix it,
+then move the tag (`git tag -f v1.2.3 && git push -f origin v1.2.3`) or cut the next version. Without the workflow,
+or before an app's repo has it, publish by hand: `npx @sleeksky/cli publish [--notes …] [--data-note …]`.
