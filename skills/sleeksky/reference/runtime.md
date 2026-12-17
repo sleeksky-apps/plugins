@@ -3,7 +3,7 @@
 This file is the platform's contract: what the app is given, what it may call and what it must serve. The JavaScript
 API that wraps it is the **`@sleeksky/sky`** package: for the version an app uses, read
 `node_modules/@sleeksky/sky/README.md` and its `.d.ts` files (`src/*.d.ts`); they win over this file on the package's
-API. Live reference: `<console>/docs/runtime`, `<console>/docs/sky-api`, `<console>/docs/sign-in`.
+API. Full reference: "Runtime", "Platform API" and "Sign in with the platform" in the knowledge base's SleekSky Developer Docs.
 
 ## What the app receives on the platform
 

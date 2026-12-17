@@ -1,7 +1,7 @@
 # sleeksky.json
 
 The manifest belongs to the platform: you propose it, a reviewer approves it, and only the approved copy is used to
-set up or deploy apps. Live reference: `<console>/docs/manifest`.
+set up or deploy apps. Full reference: "The manifest" and "App spec" in the knowledge base's SleekSky Developer Docs.
 
 ## Smallest valid manifest
 
