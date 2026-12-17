@@ -12,7 +12,7 @@ Every publish goes to **dev**. A release is promoted, never rebuilt: dev → stg
 - Accounts on **stg** (customers' Early access) get stg releases at once.
 - Everyone gets **ga** releases in batches (5%, 25%, all).
 
-Promote only when the user asks, GA above all: GA reaches every customer.
+The hourly job **Promote to stg** promotes a package's newest release from dev to stg on its own once it has been on dev 6 hours with nothing newer published, and every dev-channel app of the package runs it with no failed or running update. Promote to ga only when the user asks: GA reaches every customer.
 
 ## The four rules
 
@@ -64,7 +64,8 @@ release; write them when promoting to GA.
    comment line (so make that line say what changes for owners). It dates the notes, tests, commits `Release <version>`, tags and
    starts the publish. Issues fixed on `main` whose commits are in the release are marked fixed in that version.
 4. Test it on a dev-channel account.
-5. Promote to stg, then ga, only when the user asks.
+5. It reaches stg on its own after 6 quiet hours on dev with every dev app updated (or promote it sooner when the user
+   asks). Promote to ga only when the user asks.
 
 The workflow publishes with the `SLEEKSKY_KEY` organization secret on `sleeksky-apps` (the controller's
 `ADMIN_TOKEN`); a repo outside the organization needs it as a repo secret. A failed run publishes nothing: fix it,
