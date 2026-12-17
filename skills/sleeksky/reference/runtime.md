@@ -37,6 +37,12 @@ doesn't reach apps. CPU and subrequests per request depend on the customer's pla
 | `POST /api/app/cache/invalidate` | Clear the app's edge cache (with `edge_cache`). |
 | `/api/app/domains` | `GET`/`POST`; `POST …/<host>/check`; `DELETE …/<host>`: custom domains. |
 
+**Errors become issues.** Every uncaught exception and `console.error` in your app becomes an issue for SleekSky, tied
+to your release and commit. Use `console.warn` for failures that are expected and need no fix (bad input, a provider
+being down, a retry that will work). When a platform call fails because the platform didn't answer or couldn't be
+reached (`SkyError` code `platform_timeout` or `platform_unreachable`, `isPlatformDown(e)` in `@sleeksky/sky`), warn and
+let the person try again: that's not a bug in your app.
+
 ## Sign in with the platform
 
 ```js
