@@ -37,8 +37,11 @@ every line from each installed app (a commit with uncommitted changes shows as `
 | **MINOR** | only add (tables, nullable or defaulted columns, indexes) |
 | **MAJOR** | drop, rename or rewrite data; needs `--data-note "<what and why>"` |
 
-The platform refuses a bump that doesn't match the new migrations. Prefer additive migrations: old code runs on the
-new schema during rollouts.
+The platform refuses a bump that doesn't match the new migrations. It counts SQL as destructive when, outside
+comments, it has `DROP TABLE|COLUMN|INDEX|VIEW|TRIGGER`, `RENAME TO|COLUMN`, `DELETE FROM` or `UPDATE … SET`. A
+migration that only backfills a column it adds still trips that check: put a `-- sky: not-destructive (<why>)` line in
+the file, and publish it as MINOR with `--not-destructive` (release-dev.yml does this for you). Prefer additive
+migrations: old code runs on the new schema during rollouts.
 
 ## Release notes
 
@@ -55,8 +58,10 @@ release; write them when promoting to GA.
    and tests, then publishes to dev. Watch it with `gh run watch`. No branches or pull requests are involved.
    Or, in repos that have `.github/workflows/release-dev.yml`, let the workflow do steps 1–3 from what's on `main`:
    keep the next release's notes under `## Unreleased` at the top of `CHANGELOG.md`, then run it (Actions › Release
-   to dev, or "Release to dev" on admin.sleeksky.com). It raises PATCH (refusing when there are new migrations: run it
-   with `minor` if they only add; MAJOR stays by hand), dates the notes, tests, commits `Release <version>`, tags and
+   to dev, or "Release to dev" on admin.sleeksky.com). With `bump: auto` (what the hourly job uses) it picks the bump from the
+   migrations new or changed since the last tag: PATCH with none, MINOR when they only add (or are marked
+   `-- sky: not-destructive`), MAJOR when one is destructive, with a data note made from each such file's first
+   comment line (so make that line say what changes for owners). It dates the notes, tests, commits `Release <version>`, tags and
    starts the publish. Issues fixed on `main` whose commits are in the release are marked fixed in that version.
 4. Test it on a dev-channel account.
 5. Promote to stg, then ga, only when the user asks.
