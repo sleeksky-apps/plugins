@@ -67,7 +67,8 @@ release; write them when promoting to GA.
    repo until a note is there. So each app repo's `.github/workflows/release-notes.yml` flags (red check, blocks
    nothing) a push or pull request into `main` that changes the app without adding notes. Docs (`*.md`), tests,
    `scripts/`, `.github/` and `.claude/` don't count; a commit with nothing for people to notice (a refactor, a
-   dependency bump) puts `[no notes]` in its message.
+   dependency bump) puts `[no notes]` in its message. admin.sleeksky.com › Releases follows the same rule: commits
+   that need no notes show as "no app changes", not as missing notes.
 4. Test it on a dev-channel account.
 5. It reaches stg on its own after 6 quiet hours on dev with every dev app updated (or promote it sooner when the user
    asks). Promote to ga only when the user asks.
