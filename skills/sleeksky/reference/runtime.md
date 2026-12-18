@@ -69,9 +69,21 @@ Optional `prompt=login` (always show the form) and `login_hint` (prefill email) 
 |---|---|
 | `GET /_health` | `200 {"ok":true}` once the database answers. Checked after every deploy; failure rolls back. |
 | `POST /_sky/users` | With `users_endpoint: true`: `{ op: "upsert", user: { email, name, platform_user_id, role }, reason }`, role the platform role. `withSky`'s `users.upsert` handler serves it and checks `x-sky-signature`. Idempotent; never relied on for sign-in. |
+| `POST /_sky/payments` | With the `payments` binding: Stripe's events for the app's objects, signed (`withSky`'s `payments.onEvent`; see Payments below). |
 | each `schedules[].path` | `POST` on schedule, aligned to the clock. Idempotent. Only the platform can reach `/_sky/*`, so no token check. |
 
 For work more often than every 15 minutes, use a Durable Object alarm and re-arm it from a schedule.
+
+## Payments (`payments` binding)
+
+Apps take payments through the platform, never with their own Stripe keys: add `{ "type": "payments", "binding": "PAYMENTS" }` to `platform_bindings` and `"payments": "connect"`. Types: `PaymentsBinding` in `@sleeksky/sky`.
+
+- The account connects Stripe once in the console (Account › Payments) and picks which connection each app uses. Until then, and on dev-channel accounts, the app runs in test mode on the platform's test account.
+- `env.PAYMENTS.stripe(method, path, params, { idempotencyKey })` makes one Stripe API call on the app's Stripe account. It returns Stripe's object or `{ error }` (`sky_charges_disabled`, `sky_not_connected` and the like). Only an allowlist is open: PaymentIntents, SetupIntents, Checkout Sessions, Payment Links, Customers, Products, Prices, Subscriptions, Invoices, Coupons, Promotion codes, Refunds, Tax, and reading Charges, Balance transactions and Disputes. The platform stamps `metadata.sky_app` on what the app creates, and the app sees only its own objects.
+- `env.PAYMENTS.client()` gives `{ publishableKey, stripeAccount, livemode }` for Stripe.js: `Stripe(publishableKey, { stripeAccount })`.
+- `env.PAYMENTS.status()` says where the app's Stripe stands, with console links (`manage_url`, `change_url`) to show owners.
+- Stripe's events for the app's objects arrive at `POST /_sky/payments`, signed: `withSky(app, { payments: { onEvent(env, e) } })`. `e.type` is `stripe_event` or `connection_changed`. Deliveries are retried for 3 days, so handle `e.event.id` idempotently.
+- Locally the stand-in calls Stripe with `STRIPE_TEST_SECRET_KEY` from `.dev.vars` (test mode only).
 
 ## Running on its own: the SKY stand-in (`@sleeksky/sky`)
 

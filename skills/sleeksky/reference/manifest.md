@@ -33,14 +33,14 @@ set up or deploy apps. Full reference: "The manifest" and "App spec" in the know
 | `resources.r2` / `analytics_engine` | Lists of `{ "binding" }`, one per app. (`resources.kv` isn't offered: a manifest with it is refused; use D1.) |
 | `resources.durable_objects` | List of `{ "binding", "class" }` (a class your Worker exports). |
 | `assets` | `{ "binding": "ASSETS", "not_found_handling": "single-page-application" \| "404-page" \| "none", "run_worker_first": [...] \| true }`; set `release.assets_dir`. |
-| `platform_bindings` | List of `{ "type", "binding" }`, type `images`, `browser`, `send_email`, `ai` or `uncage` (downloads a website as a static-site zip for migrating it: RPC `start({url, verified?, options?})`, `get(id)`, `list()`, `cancel(id)`, `zip(id)`, scoped to the app's account; `robots: false`, `stealth` and up to 200 pages need `verified`). |
+| `platform_bindings` | List of `{ "type", "binding" }`, type `images`, `browser`, `send_email`, `ai`, `payments` (Stripe on the account's connected Stripe: see runtime.md › Payments) or `uncage` (downloads a website as a static-site zip for migrating it: RPC `start({url, verified?, options?})`, `get(id)`, `list()`, `cancel(id)`, `zip(id)`, scoped to the app's account; `robots: false`, `stealth` and up to 200 pages need `verified`). |
 | `secrets` | List of `{ "name", "kind" }`: `random` (per app, kept), `vapid` (Web Push pair: `<NAME>_PUBLIC_KEY`, `<NAME>_PRIVATE_KEY`), `supplied` (one value you set for every app; add `"override": true` to let account owners use their own). |
 | `vars` | Plain strings, the same for every app. |
 | `params` | Per-variant values: `{ "NAME": { "type": "int" \| "text" \| "select", "options": [...], "default": ... } }`. |
 | `services` | Paid platform services: `openrouter`, `dataforseo`. Called at their normal URLs with no key; the platform meters them. |
 | `egress` | `"any"` or a list of hosts (`api.example.com`, `*.example.com`) the app may fetch. |
 | `edge_cache` | `true` to let the platform cache responses that send `Cache-Control: public, s-maxage=N`. |
-| `payments` | `"none"` or `"connect"` (customers connect their own payment account). |
+| `payments` | `"none"` or `"connect"` (takes customers' payments on the Stripe account they connect in the console; needs the `payments` platform binding). |
 | `schedules` | List of `{ "every", "path" }`: `every` in `m`/`h`/`d`, a multiple of 15m; `path` under `/_sky/`. |
 | `clone` | Present (`{}`) lets owners clone an app: `skip_tables`, `copy_secrets`, `r2`. |
 | `install` | Who can add an app: `"public"`, `"developers"`, or `{ "domains": [...], "emails": [...] }`. |
