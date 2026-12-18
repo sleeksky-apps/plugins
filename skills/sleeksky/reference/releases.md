@@ -63,6 +63,11 @@ release; write them when promoting to GA.
    `-- sky: not-destructive`), MAJOR when one is destructive, with a data note made from each such file's first
    comment line (so make that line say what changes for owners). It dates the notes, tests, commits `Release <version>`, tags and
    starts the publish. Issues fixed on `main` whose commits are in the release are marked fixed in that version.
+   Commits on `main` without notes under `## Unreleased` aren't released: the hourly job and "Release to dev" skip the
+   repo until a note is there. So each app repo's `.github/workflows/release-notes.yml` flags (red check, blocks
+   nothing) a push or pull request into `main` that changes the app without adding notes. Docs (`*.md`), tests,
+   `scripts/`, `.github/` and `.claude/` don't count; a commit with nothing for people to notice (a refactor, a
+   dependency bump) puts `[no notes]` in its message.
 4. Test it on a dev-channel account.
 5. It reaches stg on its own after 6 quiet hours on dev with every dev app updated (or promote it sooner when the user
    asks). Promote to ga only when the user asks.
