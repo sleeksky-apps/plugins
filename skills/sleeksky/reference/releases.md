@@ -57,18 +57,15 @@ release; write them when promoting to GA.
    Action (`.github/workflows/publish.yml`) checks the tag matches `sleeksky.json` and is on `main`, runs typecheck
    and tests, then publishes to dev. Watch it with `gh run watch`. No branches or pull requests are involved.
    Or, in repos that have `.github/workflows/release-dev.yml`, let the workflow do steps 1–3 from what's on `main`:
-   keep the next release's notes under `## Unreleased` at the top of `CHANGELOG.md`, then run it (Actions › Release
+   notes under `## Unreleased` at the top of `CHANGELOG.md` are optional (without them the workflow writes them from
+   the commit messages since the last tag, so write commit subjects people can read), then run it (Actions › Release
    to dev, or "Release to dev" on admin.sleeksky.com). With `bump: auto` (what the hourly job uses) it picks the bump from the
    migrations new or changed since the last tag: PATCH with none, MINOR when they only add (or are marked
    `-- sky: not-destructive`), MAJOR when one is destructive, with a data note made from each such file's first
    comment line (so make that line say what changes for owners). It dates the notes, tests, commits `Release <version>`, tags and
    starts the publish. Issues fixed on `main` whose commits are in the release are marked fixed in that version.
-   Commits on `main` without notes under `## Unreleased` aren't released: the hourly job and "Release to dev" skip the
-   repo until a note is there. So each app repo's `.github/workflows/release-notes.yml` flags (red check, blocks
-   nothing) a push or pull request into `main` that changes the app without adding notes. Docs (`*.md`), tests,
-   `scripts/`, `.github/` and `.claude/` don't count; a commit with nothing for people to notice (a refactor, a
-   dependency bump) puts `[no notes]` in its message. admin.sleeksky.com › Releases follows the same rule: commits
-   that need no notes show as "no app changes", not as missing notes.
+   Any new commit on `main` is released: the hourly job starts the workflow once `main` has been quiet for 2 hours
+   and the package wasn't released in the last 6.
 4. Test it on a dev-channel account.
 5. It reaches stg on its own after 6 quiet hours on dev with every dev app updated (or promote it sooner when the user
    asks). Promote to ga only when the user asks.
