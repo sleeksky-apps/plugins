@@ -88,11 +88,12 @@ Apps take payments through the platform, never with their own Stripe keys: add `
 ## In the mobile app (`@sleeksky/sky/shell`)
 
 The SleekSky app for iOS and Android shows each app in its own web view and injects `window.SleekShell`. Pages (never
-the Worker) import `@sleeksky/sky/shell` (sky 0.24+): `ready()` once the first real screen has rendered, `share()`,
-`saveFile()`, `setTheme()`, `onBack()` for Android Back, `setBadge()`, `haptic()`, `openApp()`, `getPushToken()`. Every
-call is safe in a browser. Without them the app still works: it reads `<meta name="theme-color">`, closes open dialogs
-on Back, and opens `<a download>` and `blob:` links natively, so keep dialogs marked up (`dialog`, `aria-modal`) and
-downloads as real links. Details: the package's README, "The mobile app".
+the Worker) import `@sleeksky/sky/shell` (sky 0.25+), a generic channel: `call(name, args)` for requests (`ready` once
+the first real screen has rendered, `share`, `saveFile`, `theme`, `setBadge`, `haptic`, `openApp`, `getPushToken`),
+`on(event, fn)` for events (`back`, `navigate`), `has(name)` to check a build supports a name. New features are new
+names, not package versions. Calls reject outside the app, so `.catch()` or check `isShell()`. Without code the app
+still closes open dialogs on Back and opens `<a download>` and `blob:` links natively, so keep dialogs marked up
+(`dialog`, `aria-modal`) and downloads as real links. Names and arguments: the package README, "The mobile app".
 
 ## Running on its own: the SKY stand-in (`@sleeksky/sky`)
 
