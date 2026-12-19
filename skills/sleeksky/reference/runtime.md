@@ -85,6 +85,15 @@ Apps take payments through the platform, never with their own Stripe keys: add `
 - Stripe's events for the app's objects arrive at `POST /_sky/payments`, signed: `withSky(app, { payments: { onEvent(env, e) } })`. `e.type` is `stripe_event` or `connection_changed`. Deliveries are retried for 3 days, so handle `e.event.id` idempotently.
 - Locally the stand-in calls Stripe with `STRIPE_TEST_SECRET_KEY` from `.dev.vars` (test mode only).
 
+## In the mobile app (`@sleeksky/sky/shell`)
+
+The SleekSky app for iOS and Android shows each app in its own web view and injects `window.SleekShell`. Pages (never
+the Worker) import `@sleeksky/sky/shell` (sky 0.24+): `ready()` once the first real screen has rendered, `share()`,
+`saveFile()`, `setTheme()`, `onBack()` for Android Back, `setBadge()`, `haptic()`, `openApp()`, `getPushToken()`. Every
+call is safe in a browser. Without them the app still works: it reads `<meta name="theme-color">`, closes open dialogs
+on Back, and opens `<a download>` and `blob:` links natively, so keep dialogs marked up (`dialog`, `aria-modal`) and
+downloads as real links. Details: the package's README, "The mobile app".
+
 ## Running on its own: the SKY stand-in (`@sleeksky/sky`)
 
 The same code runs without the platform. `SKY` is then a `WorkerEntrypoint` in the app's own Worker that answers
