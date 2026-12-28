@@ -59,5 +59,5 @@ the repo.
 
 ## What this doesn't cover
 
-Real carriers, DNS, real inboxes, the real console's sign-in and billing, and the review of `sleeksky.json`. Those
+Real carriers, DNS, real inboxes, the real console's sign-in and billing, and products and their params. Those
 are tested after publishing, on an account on the dev release channel (see [releases.md](releases.md)).

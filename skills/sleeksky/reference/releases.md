@@ -12,7 +12,7 @@ Every publish goes to **dev**. A release is promoted, never rebuilt: dev → stg
 - Accounts on **stg** (customers' Early access) get stg releases at once.
 - Everyone gets **ga** releases in batches (5%, 25%, all).
 
-The hourly job **Promote to stg** promotes a package's newest release from dev to stg on its own once it has been on dev 6 hours with nothing newer published, and every dev-channel app of the package runs it with no failed or running update. Promote to ga only when the user asks: GA reaches every customer.
+The hourly job **Promote to stg** promotes a package's newest release from dev to stg on its own once it has been on dev 6 hours with nothing newer published, and every dev-channel app of the package runs it with no failed or running update. Promote to ga only when the user asks: GA reaches every customer. It's also the only step a person checks: nothing is reviewed at publish, and `sleeksky.json` moves through the channels with its release, so look at the manifest changes the promote dialog lists.
 
 ## The four rules
 
@@ -23,6 +23,8 @@ The hourly job **Promote to stg** promotes a package's newest release from dev t
    migrations still run, in order. Never ship migrations as a diff from the last release.
 4. **Roll forward.** Data is never rolled back. Apps can be pinned back only to versions with the same `MAJOR.MINOR`
    (same schema); anything else is fixed with a new release.
+
+Releases no app runs are deleted, with their files, a week after they were published or last promoted. Each channel's current version, rollback and pin-back versions, and those between an app's version and the newest stay. `releaseNotes(env)` then lists only the releases still kept, so keep the full history in `CHANGELOG.md`.
 
 ## Versions say what a release does to data
 

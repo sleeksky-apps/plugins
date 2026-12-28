@@ -14,7 +14,7 @@ API. Full reference: "Runtime", "Platform API" and "Sign in with the platform" i
 | `SKY` | Service binding to the platform. No key. Running on its own: the app's own stand-in (below). |
 | `PLATFORM_DOMAIN`, `APP_SUBDOMAIN` | The app's address is `<subdomain>.<platform domain>`. |
 | `APP_PRODUCT` | The SKU it was set up from. |
-| params, resources, secrets, vars | As the approved manifest declares. |
+| params, resources, secrets, vars | As the manifest of the app's release declares. |
 
 Requests arrive through the platform; the app routes its own hostnames (`<sub>.<domain>`, `<sub>--<label>.<domain>`
 and verified custom domains). Visitor location is in the `x-sleeksite-geo` header (URI-encoded JSON); `request.cf`

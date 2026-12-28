@@ -7,7 +7,8 @@ description: Build, check and publish apps for the SleekSky platform (Cloudflare
 
 SleekSky sells finished software (products) as **apps**: every customer gets their own copy of your Worker, with its
 own D1 database, buckets and address (`<name>.sleeksky.app`). You, the developer, publish a **package**: your code plus
-`sleeksky.json`, the manifest the platform reviews. The platform provisions, updates, bills and signs people in.
+`sleeksky.json`, the manifest: what the code needs and the `params` it takes. Products are made from the package in the
+platform admin. The platform provisions, updates, bills and signs people in.
 
 Read [reference/manifest.md](reference/manifest.md) before writing a manifest and
 [reference/runtime.md](reference/runtime.md) before writing platform code, and
@@ -23,7 +24,7 @@ cd <folder> && npm install && npm run dev
 ```
 
 The template is a working app: `/_health`, an hourly schedule, platform sign-in, sessions, notes, and copy
-detection. Change `id`, `name` and `products` in `sleeksky.json` first: `id` is permanent once published.
+detection. Change `id` and `name` in `sleeksky.json` first: `id` is permanent once published.
 
 ## Make an existing Worker a SleekSky app
 
@@ -42,7 +43,7 @@ detection. Change `id`, `name` and `products` in `sleeksky.json` first: `id` is 
    handler that reuses the sign-in upsert and maps the platform role (`owner`/`staff`/`member`) to the app's own.
    Idempotent; keep join-on-sign-in, since the push can fail. withSky checks the signature.
 
-## Rules that the review and the platform enforce
+## Rules that the platform enforces
 
 - Migrations **add**: new tables, nullable or defaulted columns, indexes. Anything that drops, renames or rewrites
   data needs a MAJOR version and `--data-note` (reference/releases.md). Old code runs on the new schema during updates.
@@ -85,11 +86,14 @@ The CLI and the platform refuse a release built from uncommitted changes.
   [reference/releases.md](reference/releases.md) for the channels, the four rules and which part of the version to
   raise. Promote only when the user asks.
 - Flags: `--data-note "Adds 2 tables"` (describes migrations), `--security` (forced on manual updaters after 14
-  days),
-  `--content` only when the user wants `sleeksky.json`'s product names, descriptions, features, links, icon and prices to
-  replace the platform's edits to their listing (without it, those edits stay).
-- From a developer, the first release and any release whose `sleeksky.json` changes (anything but `release`) is
-  **held for review**; from an admin of the app it's approved as it's published. Code-only releases roll out to customers by their update channel. A failing `/_health` rolls back.
+  days).
+- Nothing waits for approval. A changed `sleeksky.json` travels with its release: an app runs under the `sleeksky.json`
+  of the release it's on, so a new binding, host or service reaches customers only when that release is promoted to ga.
+  Publish and the promote dialog list what changed: tell the user, above all about new access (`egress`, `services`,
+  bindings, `payments`).
+- Publishing never creates or changes a product. A release that removes a param, or an option of one, that a product
+  or app is set to is refused, naming it. To sell something new, someone adds a product in the platform admin.
+- Releases roll out to customers by their update channel. A failing `/_health` rolls back.
 - Supplied secrets (manifest `secrets` of kind `supplied`), one value for every app:
   `printf %s "$VALUE" | npx @sleeksky/cli secret set --name NAME`, `npx @sleeksky/cli secret list`,
   `npx @sleeksky/cli secret clear --name NAME` (the app's admins only). The value comes on standard input, never as
