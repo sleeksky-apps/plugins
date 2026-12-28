@@ -78,7 +78,7 @@ npx @sleeksky/cli publish --notes "First change|Second change"
 The CLI and the platform refuse a release built from uncommitted changes.
 
 - `sleeksky.json`'s `id` is the app's id on SleekSky: the platform creates the app with it and adds the user as one
-  of its people (admin or developer). Never change `id`. A publish for an app the platform hasn't created is refused.
+  of its people (there are no roles: each publishes, promotes and sets secrets). Never change `id`. A publish for an app the platform hasn't created is refused.
 - The first publish signs the user in: it prints a link and a code and opens their browser, where they sign in and
   approve; it waits until they do. Tell the user to approve it themselves. The sign-in lasts 30 days in
   `~/.sleeksky/credentials.json`: never read, print or copy that file. Don't run publish without the user asking.
@@ -96,5 +96,5 @@ The CLI and the platform refuse a release built from uncommitted changes.
 - Releases roll out to customers by their update channel. A failing `/_health` rolls back.
 - Supplied secrets (manifest `secrets` of kind `supplied`), one value for every app:
   `printf %s "$VALUE" | npx @sleeksky/cli secret set --name NAME`, `npx @sleeksky/cli secret list`,
-  `npx @sleeksky/cli secret clear --name NAME` (the app's admins only). The value comes on standard input, never as
+  `npx @sleeksky/cli secret clear --name NAME` (any of the app's people). The value comes on standard input, never as
   an argument.
