@@ -38,4 +38,4 @@ Claude Code plugins can read it here: [SKILL.md](skills/sleeksky/SKILL.md).
 |---|---|
 | [`sleeksky`](skills/sleeksky/SKILL.md) | Start apps from the template, write and check manifests, add sign-in, schedules, secrets and migrations, publish releases. |
 
-Docs: https://apps.sleeksky.com/docs
+Docs: https://one.sleeksky.com/docs
