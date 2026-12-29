@@ -34,6 +34,7 @@ app is set up and deployed under the manifest of the release it's on. It says no
 | `vars` | Plain strings, the same for every app. |
 | `params` | The settings each product sets, passed to the app as vars: `{ "NAME": { "type": "int" \| "text" \| "select", "options": [...], "default": ..., "label": "...", "description": "..." } }`. See below. |
 | `services` | Paid platform services: `openrouter`, `dataforseo`. Called at their normal URLs with no key; the platform meters them. |
+| `location` | `true` to ask people for a place on a map (`@sleeksky/sky/location`, sky 0.28+). Charged as usage. See runtime.md. |
 | `egress` | `"any"` or a list of hosts (`api.example.com`, `*.example.com`) the app may fetch. |
 | `edge_cache` | `true` to let the platform cache responses that send `Cache-Control: public, s-maxage=N`. |
 | `payments` | `"none"` or `"connect"` (takes customers' payments on the Stripe account they connect in the console; needs the `payments` platform binding). |
