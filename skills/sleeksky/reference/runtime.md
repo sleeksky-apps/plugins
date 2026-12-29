@@ -92,7 +92,8 @@ Apps take payments through the platform, never with their own Stripe keys: add `
 To record where something is, use the platform's picker (sky 0.28+), not a map key or geocoder of your own. Set
 `location: true` in the manifest, answer `POST /api/location` with `locationTicket(env, req)`, and call
 `pickLocation({ address, lat, lng })` in the page: it resolves to `{ lat, lng, address }` (`address`, sky 0.29+: what
-the search box held; put it in the app's address field), or null when closed. Store them in the app's own database. `directionsUrl(point)` makes a free directions link. Each opening is charged to the account, so
+the search box held; put it in the app's address field), or null when closed. Store them in the app's own database. The pin starts on
+the address; leave out `lat` and `lng` when the address has changed since. `directionsUrl(point)` makes a free directions link. Each opening is charged to the account, so
 open it when the person asks, never on page load. To show a saved point, use `showLocation(el, { lat, lng })` (sky
 0.29+) with `locationTicket(env, req, { view: true })` behind `GET /api/location/view`: it's free, so it may load with
 the page. `points: [{ id, lat, lng, color, label }]` with `onPick(id)` puts many on one map. Hide the button when `skyHas(env, "location")` is false; an app with a
