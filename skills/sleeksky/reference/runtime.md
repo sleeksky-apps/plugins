@@ -26,7 +26,7 @@ doesn't reach apps. CPU and subrequests per request depend on the customer's pla
 |---|---|
 | `GET /api/app/init` | `{ app: {id, name, subdomain, product, account}, services, allowance, storage: "ok"\|"warn"\|"over", managed, ttl }`. Cache for `ttl` seconds (`skyInfo(env)` does). `managed`: what the platform runs (`domains`, `edge_cache`, `billing`), `[]` on its own. |
 | `POST /auth/token` | `{code, redirect}` → `{email, name, owner, staff}`. Within 60 s, once. |
-| `POST /api/app/location/ticket` | `{origin}` → `{url, expires_at}`: a one-time link to the location picker for the signed-in person (`locationTicket(env, req)`, sky 0.28+; manifest `location: true`). `402` when the account has no balance. |
+| `POST /api/app/location/ticket` | `{origin}` → `{url, expires_at}`: a one-time link to the location picker for the signed-in person (`locationTicket(env, req)`, sky 0.28+; manifest `location: true`). With `view: true` (sky 0.29+), a free small map of a saved point. `402` when the account has no balance. |
 | `POST /api/app/issues/report` | A signed-in person's report of a problem or an idea (`{type: "bug"\|"annoyance"\|"idea", text, page?, browser?, image?}`; `reportProblem(env, req, …)` in `@sleeksky/sky` 0.19+; `image`, one PNG, JPEG or WebP under 5 MB, 0.22+). The platform classifies it on arrival and tells the person what happens next. It becomes an issue for SleekSky with the app's release and commit; 5 per person per app a day. Give people a "Report a problem" item in your app's menu. An app with its own assistant should let it report what it keeps failing at: `from: "ai"` and the `tool` (0.20+); merged with repeats, 20 per app a day, always reviewed by an admin. |
 | `GET /api/app/issues/mine` | The signed-in person's reports in this app and what became of them (`myReports` in `@sleeksky/sky` 0.21+): `open`, `fixed` (once the app runs `fixed_in`) or `declined` with the reason an admin chose to share; `ref` (like `SKY-HD73H`; show it so people can quote it); `updates` (0.22+), plain-words progress for them, and `image`. Show a "Your reports" list with the updates; nothing is emailed. |
 | `GET /api/app/prefs`, `PATCH /api/app/prefs/<global\|account\|product>` | The signed-in person's preferences, kept by the platform (`prefs.all/get/set` in `@sleeksky/sky` 0.25.1+): one JSON object per scope (global: everywhere; account: this app's account; product: every app of this product). A write merges at the top level only; `null` removes a key; 64 KB per scope. The app's own package's by default; `?ns=sky` (`ns: "sky"`) is the platform's (`theme`, `locale`, `timezone`, `app_names`, `layout`), readable by every app, and apps may set only `theme`, `locale`, `timezone`. Preferences of one app only belong in its own database. |
@@ -91,9 +91,11 @@ Apps take payments through the platform, never with their own Stripe keys: add `
 
 To record where something is, use the platform's picker (sky 0.28+), not a map key or geocoder of your own. Set
 `location: true` in the manifest, answer `POST /api/location` with `locationTicket(env, req)`, and call
-`pickLocation({ address, lat, lng })` in the page: it resolves to `{ lat, lng }`, or null when closed. Store the point in
-the app's own database. `directionsUrl(point)` makes a free directions link. Each opening is charged to the account, so
-open it when the person asks, never on page load. Hide the button when `skyHas(env, "location")` is false; an app with a
+`pickLocation({ address, lat, lng })` in the page: it resolves to `{ lat, lng, address }` (`address`, sky 0.29+: what
+the search box held; put it in the app's address field), or null when closed. Store them in the app's own database. `directionsUrl(point)` makes a free directions link. Each opening is charged to the account, so
+open it when the person asks, never on page load. To show a saved point, use `showLocation(el, { lat, lng })` (sky
+0.29+) with `locationTicket(env, req, { view: true })` behind `GET /api/location/view`: it's free, so it may load with
+the page. `points: [{ id, lat, lng, color, label }]` with `onPick(id)` puts many on one map. Hide the button when `skyHas(env, "location")` is false; an app with a
 CSP needs `frame-src https://maps.sleeksky.com`. Details: the package README, "A place on a map".
 
 ## In the mobile app (`@sleeksky/sky/shell`)
