@@ -29,7 +29,7 @@ the repo.
 - Use the feature you changed the way a person would: the pages, forms and the AI panel if it has one. Try a second
   role too, where the app has a dev "Sign in as…" or test users.
 - Open **`/_sky/local`**, the local console. It shows every email and text the app sent and lets you play the
-  platform: send the app an email or reply, text or ring it, add people to the team, run schedules now, add domains,
+  platform: send the app an email or reply, text or ring it, add people to the team, run schedules now, add domains, share GitHub repositories,
   set the usage balance. Use it for anything inbound or scheduled.
 - Watch the browser console and the dev server's log for errors.
 - Save screenshots of what you checked, to show the person.

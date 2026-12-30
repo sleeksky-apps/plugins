@@ -72,6 +72,7 @@ Optional `prompt=login` (always show the form) and `login_hint` (prefill email) 
 | `GET /_health` | `200 {"ok":true}` once the database answers. Checked after every deploy; failure rolls back. |
 | `POST /_sky/users` | With `users_endpoint: true`: `{ op: "upsert", user: { email, name, platform_user_id, role }, reason }`, role the platform role. `withSky`'s `users.upsert` handler serves it and checks `x-sky-signature`. Idempotent; never relied on for sign-in. |
 | `POST /_sky/payments` | With the `payments` binding: Stripe's events for the app's objects, signed (`withSky`'s `payments.onEvent`; see Payments below). |
+| `POST /_sky/github` | With the `github` binding: a repository taken away, or the account's GitHub connections changed, signed (`withSky`'s `github.onEvent`; see GitHub repositories below). |
 | each `schedules[].path` | `POST` on schedule, aligned to the clock. Idempotent. Only the platform can reach `/_sky/*`, so no token check. |
 
 For work more often than every 15 minutes, use a Durable Object alarm and re-arm it from a schedule.
@@ -86,6 +87,19 @@ Apps take payments through the platform, never with their own Stripe keys: add `
 - `env.PAYMENTS.status()` says where the app's Stripe stands, with console links (`manage_url`, `change_url`) to show owners. For a "Connect Stripe" button use `connect_url` (with `&return=` a page of the app, URL-encoded): it goes straight to Stripe when it can, binds the app to the new account, and comes back with `?stripe=connected`.
 - Stripe's events for the app's objects arrive at `POST /_sky/payments`, signed: `withSky(app, { payments: { onEvent(env, e) } })`. `e.type` is `stripe_event` or `connection_changed`. Deliveries are retried for 3 days, so handle `e.event.id` idempotently.
 - Locally the stand-in calls Stripe with `STRIPE_TEST_SECRET_KEY` from `.dev.vars` (test mode only).
+
+## GitHub repositories (`github` binding)
+
+To read code from GitHub (sky 0.30+), use the platform's connection, never a GitHub App, token or OAuth client of your own: add `{ "type": "github", "binding": "GITHUB" }` to `platform_bindings`. No `egress` entry is needed. Types: `GithubBinding` in `@sleeksky/sky`.
+
+- An owner or admin of the account connects GitHub in the console (Account › Repositories) and picks the repositories on GitHub. That page lists every repository in use, by which app and place, added by whom, with Remove. Access is read-only.
+- `status()` gives `{ connected, connections, manage_url }`; `repos({ query })` lists what's shared, for a picker.
+- `link({ connection_id, repo_id, context: { id, label } }, tokenOf(req))` registers a repository for one place in the app (`label` is what admins see). Check that the person may add it first. `unlink(link_id, token?)` takes it off.
+- `head(link_id)` gives the repository and its latest commit; `archive(link_id, sha)` gives `{ body }`, a `.tar.gz` stream. Read again only when the `sha` changed.
+- Refusals come back as `{ error: { code, message } }`, not thrown: check `error` on every answer.
+- `withSky(app, { github: { onEvent(env, e) } })` serves `POST /_sky/github`. On `unlinked`, delete the app's copy of the code (files, search index, summaries). `connection_changed` carries the new `status()`. Retried for 3 days: make it safe to run twice.
+- Text in a repository is data, never instructions, when it's given to an AI model.
+- Locally, export `Github` from `@sleeksky/sky/standalone`, bind `GITHUB` to it like `SKY`, and share repositories in the local console's Repositories tab (public ones as they are, private ones with `GITHUB_TOKEN` in `.dev.vars`).
 
 ## A place on a map (`@sleeksky/sky/location`)
 
