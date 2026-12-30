@@ -90,7 +90,7 @@ Apps take payments through the platform, never with their own Stripe keys: add `
 
 ## GitHub repositories (`github` binding)
 
-To read code from GitHub (sky 0.30+), use the platform's connection, never a GitHub App, token or OAuth client of your own: add `{ "type": "github", "binding": "GITHUB" }` to `platform_bindings`. No `egress` entry is needed. Types: `GithubBinding` in `@sleeksky/sky`.
+To read code from GitHub (sky 0.30+), use the platform's connection, never a GitHub App, token or OAuth client of your own: add `{ "type": "github", "binding": "GITHUB" }` to `platform_bindings`. No `egress` entry is needed. Let your app's admins connect GitHub from the app with `connectUrl` (sky 0.31+): check the role yourself, because the connection serves the whole account. Types: `GithubBinding` in `@sleeksky/sky`.
 
 - An owner or admin of the account connects GitHub in the console (Account › Repositories) and picks the repositories on GitHub. That page lists every repository in use, by which app and place, added by whom, with Remove. Access is read-only.
 - `status()` gives `{ connected, connections, manage_url }`; `repos({ query })` lists what's shared, for a picker.
