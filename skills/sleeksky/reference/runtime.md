@@ -18,7 +18,7 @@ API. Full reference: "Runtime", "Platform API" and "Sign in with the platform" i
 
 Requests arrive through the platform; the app routes its own hostnames (`<sub>.<domain>`, `<sub>--<label>.<domain>`
 and verified custom domains). Visitor location is in the `x-sleeksite-geo` header (URI-encoded JSON); `request.cf`
-doesn't reach apps. CPU and subrequests per request depend on the customer's plan.
+doesn't reach apps. Each request gets 200 ms of CPU on a Starter account (trials included), 500 ms on Business and Enterprise, and 1,000 subrequests on every tier.
 
 ## Platform API (all over `env.SKY.fetch("https://sky/<path>")`)
 
